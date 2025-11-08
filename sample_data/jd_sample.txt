@@ -1,0 +1,8 @@
+Requirements
+Currently pursuing or recently completed degree in Computer Science, Engineering, or related field
+Full-stack development experience with both web and mobile application development
+Proficient in JavaScript/TypeScript, Python, Java, Go, or similar programming languages
+Experience with web frameworks (React, Next.js) and mobile (React Native/Flutter)
+Basic knowledge of SQL/NoSQL, REST APIs, cloud (AWS/GCP)
+Ability to thrive in fast-paced environments and work with diverse teams
+Strong problem-solving skills and eagerness to learn

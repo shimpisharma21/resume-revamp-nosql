@@ -1,0 +1,39 @@
+[
+  {
+    "name": "python",
+    "category": "lang",
+    "synonyms": [
+      "py"
+    ]
+  },
+  {
+    "name": "fastapi",
+    "category": "framework",
+    "synonyms": []
+  },
+  {
+    "name": "mongodb",
+    "category": "db",
+    "synonyms": [
+      "mongo",
+      "nosql"
+    ]
+  },
+  {
+    "name": "react",
+    "category": "web",
+    "synonyms": [
+      "reactjs"
+    ]
+  },
+  {
+    "name": "docker",
+    "category": "devops",
+    "synonyms": []
+  },
+  {
+    "name": "sql",
+    "category": "db",
+    "synonyms": []
+  }
+]

@@ -1,0 +1,122 @@
+{
+  "info": {
+    "name": "Resume Revamp NoSQL",
+    "_postman_id": "1c3e0a77-0faf-4a75-8dfc-rrnosql",
+    "description": "Try: create JD -> upsert skills -> create resume -> tailor",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create JD",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8000/api/jd",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "jd"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\": \"Full-Stack Intern\", \"company\": \"Acme\", \"text\": \"Python FastAPI MongoDB React Docker SQL NoSQL\"}"
+        }
+      }
+    },
+    {
+      "name": "Upsert Skills",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8000/api/skills",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "skills"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"skills\": [{\"name\": \"python\"}, {\"name\": \"fastapi\"}, {\"name\": \"mongodb\"}, {\"name\": \"react\"}, {\"name\": \"docker\"}]}"
+        }
+      }
+    },
+    {
+      "name": "Create Resume",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8000/api/resume",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "resume"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"candidate\": \"Shimpi Sharma\", \"base_text\": \"Built APIs and small UIs.\"}"
+        }
+      }
+    },
+    {
+      "name": "Tailor",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8000/api/tailor",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "tailor"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"jd_text\": \"Python FastAPI React MongoDB Docker\", \"top_n_keywords\": 12, \"bullets\": 5}"
+        }
+      }
+    }
+  ]
+}
