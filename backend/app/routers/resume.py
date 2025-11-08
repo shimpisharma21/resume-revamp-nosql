@@ -33,3 +33,25 @@ async def tailor_endpoint(payload: TailorRequest):
     if payload.resume_id:
         await update_resume_tailored(payload.resume_id, {"jd_id": jd_id, **result})
     return {"jd_id": jd_id, **result}
+from fastapi import Body
+from ..db import db
+from bson import ObjectId
+
+@router.get("/resume/{resume_id}/full")
+async def get_resume_full(resume_id: str):
+    d = await db["resumes"].find_one({"_id": ObjectId(resume_id)})
+    if not d:
+        raise HTTPException(status_code=404, detail="Resume not found")
+    d["id"] = str(d["_id"]); del d["_id"]
+    return d
+
+@router.patch("/resume/{resume_id}")
+async def patch_resume(resume_id: str, payload: dict = Body(...)):
+    await db["resumes"].update_one(
+        {"_id": ObjectId(resume_id)},
+        {"$set": payload}
+    )
+    d = await db["resumes"].find_one({"_id": ObjectId(resume_id)})
+    d["id"] = str(d["_id"]); del d["_id"]
+    return d
+
