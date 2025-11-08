@@ -1,8 +1,11 @@
-# FastAPI backend
 FROM python:3.11-slim
 WORKDIR /app
+
 COPY requirements.txt ./
-RUN pip install --no-cache-dir -r requirements.txt
+# upgrade pip first to get a modern resolver
+RUN python -m pip install --no-cache-dir --upgrade pip \
+ && pip install --no-cache-dir -r requirements.txt
+
 COPY app ./app
 ENV PORT=8000
 EXPOSE 8000
